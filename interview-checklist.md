@@ -31,15 +31,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 | 5 | The claim's life | A state machine: waiting, then approved or rejected | No claim can skip a step or go back |
 | 5 | Exactly once | One conditional update, with a signature (a hash) on the link | The first click wins; a changed link is refused |
 
-## Your notes : MODULE 1
+## Your notes : MODULE 1 , MODULE 2
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. 
-2.
+2. The answer given by AI is backed by the snippet from the handbook provided as input while training. The similarity in rule ID of the input is compared using vectors and top k choices are picked. A rule ID that is not in the handbook is filtered. 
 3.
 4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
 5.
-6.
+6. The system relies on vector. They are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.
 7. One answer costs 85 tokens and it latency is 1 second. 
 8.
