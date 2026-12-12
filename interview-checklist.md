@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. 
 2.
 3.
-4.
+4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
 5.
 6.
-7.
+7. One answer costs 85 tokens and it latency is 1 second. 
 8.
