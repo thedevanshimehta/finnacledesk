@@ -31,7 +31,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 | 5 | The claim's life | A state machine: waiting, then approved or rejected | No claim can skip a step or go back |
 | 5 | Exactly once | One conditional update, with a signature (a hash) on the link | The first click wins; a changed link is refused |
 
-## Your notes
+## Your notes : MODULE 1
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
