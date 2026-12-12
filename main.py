@@ -150,5 +150,5 @@ async def root():
 # Entry point
 if __name__ == "__main__":
     import uvicorn
-    logger.info("Starting FinnacleDesk server on http://127.0.0.1:8000")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    logger.info("Starting FinnacleDesk server on http://127.0.0.1:8001")
+    uvicorn.run(app, host="127.0.0.1", port=8001)
