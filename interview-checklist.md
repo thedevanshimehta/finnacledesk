@@ -35,7 +35,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. The application is divided into few components. The frontend communicates with backend using FAST API. The backend has the handle() function which connects chat application and API layer. The Gemini API module and the main module are separate to avoid mixup of the logic behind the two modules. The tool used by the agent is to get expense claim of an employee. This information is present in the database and the tool fetches this information using an MCP tool to avoid the extra work of storing different API formats. We also converted the RAG startegy into MCP tool for efficiency,
+1. The application is divided into few components. The frontend communicates with backend using FAST API. The backend has the handle() function which connects chat application and API layer. The Gemini API module and the main module are separate to avoid mixup of the logic behind the two modules. The tool used by the agent is to get expense claim of an employee. This information is present in the database and the tool fetches this information using an MCP tool to avoid the extra work of storing different API formats. We also converted the RAG startegy into MCP tool for efficiency.
 2. The handbook is uploaded while training usin RAG strategy. The answer given by AI is backed by the snippet from the handbook.The similarity in rule ID of the input is compared using vectors and top k choices are picked. A rule ID that is not in the handbook is filtered. 
 3. The agent is not allowed to take employee ID and if any employee ID is in input then ignore it (do not consider it in parameter). The agent should also not allow cross employee data display, which means agent should not show claim data of one employee to another employee. The agent should extract the id from SSO data. 
 4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
@@ -43,3 +43,20 @@ For each question, write two or three sentences in your own words, with one real
 6. The system relies on vector. Numerical vector representations are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.
 7. One answer costs 85 tokens and it latency is 1 second. 
 8.
+
+MODULE 1 :
+1.The application is divided into few components. The frontend communicates with backend using FAST API. The backend has the handle() function which connects chat application and API layer. The Gemini API module and the main module are separate to avoid mixup of the logic behind the two modules.
+4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
+5. User input (made up data : question, context) and handbook goes into the AI model. No API Key is hardcoded. 
+7. One answer costs 85 tokens and it latency is 1 second. 
+
+MODULE 2 : 
+2. The handbook is uploaded while training usin RAG strategy. The answer given by AI is backed by the snippet from the handbook.The similarity in rule ID of the input is compared using vectors and top k choices are picked. A rule ID that is not in the handbook is filtered. 
+6. The system relies on vector. Numerical vector representations are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.
+
+MODULE 3A : 
+1. The tool used by the agent is to get expense claim of an employee. This information is present in the database and the tool fetches this information using an MCP tool to avoid the extra work of storing different API formats. We also converted the RAG startegy into MCP tool for efficiency.
+3. The agent is not allowed to take employee ID and if any employee ID is in input then ignore it (do not consider it in parameter). The agent should also not allow cross employee data display, which means agent should not show claim data of one employee to another employee. The agent should extract the id from SSO data. 
+5. Moreover, the employee ID is never asked from the user. The agent should extract the id from SSO data.
+
+MODULE 3B :
