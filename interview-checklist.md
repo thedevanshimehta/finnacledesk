@@ -41,18 +41,19 @@ For each question, write two or three sentences in your own words, with one real
 4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
 5. User input (made up data : question, context) and handbook goes into the AI model. No API Key is hardcoded. Moreover, the employee ID is never asked from the user. The agent should extract the id from SSO data.  
 6. The system relies on vector. Numerical vector representations are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.The rule card is used. It is treated as a decision table. If limit of an employee changes, there is no need of change in the code. The duplicate check is done using a a set of (vendor, date) pairs from the employee's earlier claims. Each check is one lookup.
-7. One answer costs 85 tokens and it latency is 1 second. 
+7. One answer costs 581 tokens and it latency is 4.66 second & cost - $0.0002447 for module 1, 1989 tokens and latency of 5.57 seconds & cost - $0.0007925 for module 2. For module 3 tokens are 1741 and latency seconds are 4.85 and cost - $0.0009315. Module 4 has 1526 tokens and 2.17 seconds as latency & cost - $0.0008274. Module 3b calls MCP tools and works to external sources. So multiple calls are required to understand the problem, execute the required tool and generate a response. Hence, 2 or 3 calls are needed. 
 8.
 
 MODULE 1 :
 1.The application is divided into few components. The frontend communicates with backend using FAST API. The backend has the handle() function which connects chat application and API layer. The Gemini API module and the main module are separate to avoid mixup of the logic behind the two modules.
 4. If the module's API fails or limits the user, then 3 retries will take place with exponential backoff (starts with 1ms, then 2 ms and so on). After 3 retries, if it still fails, then a user friendly error message is displayed.
 5. User input (made up data : question, context) and handbook goes into the AI model. No API Key is hardcoded. 
-7. One answer costs 85 tokens and it latency is 1 second. 
+7. One answer costs 581 tokens and it latency is 4.66 second & cost - $0.0002447 for module 1
 
 MODULE 2 : 
 2. The handbook is uploaded while training usin RAG strategy. The answer given by AI is backed by the snippet from the handbook.The similarity in rule ID of the input is compared using vectors and top k choices are picked. A rule ID that is not in the handbook is filtered. 
 6. The system relies on vector. Numerical vector representations are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.
+7. 1989 tokens and latency of 5.57 seconds & cost - $0.0007925 for module 2.
 
 MODULE 3A : 
 1. The tool used by the agent is to get expense claim of an employee. This information is present in the database and the tool fetches this information using an MCP tool to avoid the extra work of storing different API formats. We also converted the RAG startegy into MCP tool for efficiency.
@@ -62,8 +63,10 @@ MODULE 3A :
 MODULE 3B :
 1. Here, the MCP tools created are connected to the agent. Along with it, guardrails are established before an AI call and after it too. Before the API call, guard is added to check if employee ID mentioned is different from the users employee ID. If no employee ID then API call is made (if user's id and question's id matches then API call is made as well). Second guard ensures that only the extracted id's details are shown.
 3. The agent is not allowed to display data of an employee other than the user. It can also only use 4 AI calls. If it exhausts the calls and does not reach an answer, then it displays friendly error message and steps it did. Before the API call, guard is added to check if employee ID mentioned is different from the users employee ID. If no employee ID then API call is made (if user's id and question's id matches then API call is made as well). Second guard ensures that only the extracted id's details are shown.
+7. For module 3 tokens are 1741 and latency seconds are 4.85 and cost - $0.0009315.Module 3b calls MCP tools and works to external sources. So multiple calls are required to understand the problem, execute the required tool and generate a response. Hence, 2 or 3 calls are needed. 
 
 MODULE 4 :
 3. The agent is not allowed to decide the approval of the claim on its own. A pre-defined Python code is written, it must follow that to reach a decision.If there is an ambiguity, then it goes to manager for approval.
 6. The rule card is used. It is treated as a decision table. If limit of an employee changes, there is no need of change in the code. 
 The duplicate check is done using a a set of (vendor, date) pairs from the employee's earlier claims. Each check is one lookup.
+7. Module 4 has 1526 tokens and 2.17 seconds as latency & cost - $0.0008274.
