@@ -70,3 +70,6 @@ MODULE 4 :
 6. The rule card is used. It is treated as a decision table. If limit of an employee changes, there is no need of change in the code. 
 The duplicate check is done using a a set of (vendor, date) pairs from the employee's earlier claims. Each check is one lookup.
 7. Module 4 has 1526 tokens and 2.17 seconds as latency & cost - $0.0008274.
+
+MODULE 5 :
+3. The agent cannot approve or reject a claim on their own. It must send the claim as a link to the manager. This link is protected using HMAC. Minute change to the link completely changes the HMAC, so forgery can be detected. When manager clisck approve or reject, the token is built in the format : claimID.decision(approve or reject).seconds since the claim was filed.signature. This token is then verified. If more than once the linked is clicked then it does not change the decision the manager first made. This is done by implementing `UPDATE claims SET status = ?, decided_by = ? WHERE claim_id = ? AND status = ?` with parameters `(new_status, 'manager', claim_id, 'manager_review')`
