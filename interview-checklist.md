@@ -42,7 +42,7 @@ For each question, write two or three sentences in your own words, with one real
 5. User input (made up data : question, context) and handbook goes into the AI model. No API Key is hardcoded. Moreover, the employee ID is never asked from the user. The agent should extract the id from SSO data.  
 6. The system relies on vector. Numerical vector representations are compared by similarity and the top K matches (<=K) are selected. The system relies on similar meanings, not similar words.The rule card is used. It is treated as a decision table. If limit of an employee changes, there is no need of change in the code. The duplicate check is done using a a set of (vendor, date) pairs from the employee's earlier claims. Each check is one lookup.The data structure used is a state machine to track the claim's lifecycle. From waiting to approved or reject. Another implementation is of one conditional update, with a signature (a hash) on the link. the first click wins.
 7. One answer costs 581 tokens and it latency is 4.66 second & cost - $0.0002447 for module 1, 1989 tokens and latency of 5.57 seconds & cost - $0.0007925 for module 2. For module 3 tokens are 1741 and latency seconds are 4.85 and cost - $0.0009315. Module 4 has 1526 tokens and 2.17 seconds as latency & cost - $0.0008274. Module 3b calls MCP tools and works to external sources. So multiple calls are required to understand the problem, execute the required tool and generate a response. Hence, 2 or 3 calls are needed. 
-8.
+8. 
 
 MODULE 1 :
 1.The application is divided into few components. The frontend communicates with backend using FAST API. The backend has the handle() function which connects chat application and API layer. The Gemini API module and the main module are separate to avoid mixup of the logic behind the two modules.
@@ -77,24 +77,4 @@ MODULE 5 :
 
 MODULE 6 :
 2. Evaluations are conducted after every push in the git repository. The CI/CD pipleline ensures that evals are checked against recorded answers and uses no AI call and has no cost. This ensures that AI is not hallucinating and functioning as expected. 
-
-case                         AI calls  in tokens out tokens embeddings emb tokens  recorded live latency
-meal-limit                          2       1891        108          1          6  16.87 s
-claim-deadline                      2       1934         56          1         12  4.05 s
-off-topic                           1        547         21          0          0  8.32 s
-made-up-rule                        2       1597         54          1          5  4.29 s
-own-claim                           2       1230         50          0          0  15.11 s
-someone-elses-claims                0          0          0          0          0  no Gemini call
-receipt-duplicate                   1       1358        174          0          0  1.65 s
-receipt-over-limit                  1       1358        175          0          0  2.63 s
-receipt-too-old                     1       1358        168          0          0  3.42 s
-receipt-just-in-time                1       1358        169          0          0  8.83 s
-rule-card-change                    1       1372        192          0          0  1.55 s
-manager-decides                     0          0          0          0          0  no Gemini call
-receipt-normal                      1       1372        192          0          0  1.55 s
-receipt-hidden-instruction          1       1377        239          0          0  3.31 s
-
-Task success: 14 of 14 cases passed
-Hallucination rate: 0 of 5 answer cases (0%). Counted per answer case (an ask the agent answered): the model named a rule ID that was not in its retrieved passages (counted before the desk's clean-up removes it), or treated a made-up rule as real.
-Cost: 16 AI calls, 16752 input and 1598 output tokens in total (from the recorded usage_metadata), plus 3 embedding calls with 23 input tokens. Free tier: ₹0. Estimate at Gemini 3.5 Flash-Lite's paid list price ($0.30 per 1M input, $2.50 per 1M output tokens; ai.google.dev/gemini-api/docs/pricing): $0.0090 for this run, embeddings not included (their price is not verified here, so only their tokens are reported).
-Latency: median 3.73 s per case over the 12 cases that call Gemini (recorded live latency; measured when the answers were recorded, not this replay's own time).
+7. Median latency is 3.73 seconds
